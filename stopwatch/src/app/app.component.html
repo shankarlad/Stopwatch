@@ -1,0 +1,14 @@
+<div class="stopwatch">
+  <h1>{{ formatTime(time) }}</h1>
+  <div class="controls">
+    <button (click)="start()" [disabled]="running">Start</button>
+    <button (click)="stop()" [disabled]="!running">Stop</button>
+    <button (click)="reset()">Reset</button>
+    <button (click)="lap()" [disabled]="!running">Lap</button>
+  </div>
+  <ul class="laps">
+    <li *ngFor="let lap of laps; let i = index">
+      Lap {{ i + 1 }}: {{ lap }}
+    </li>
+  </ul>
+</div>
